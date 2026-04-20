@@ -222,7 +222,7 @@ namespace SchoolApiService
             app.MapControllers();
 
 
-            //app.UseFastReport();
+            app.UseFastReport();
 
             // // Apply pending migrations and create tables automatically
             // using (var scope = app.Services.CreateScope())

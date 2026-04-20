@@ -97,6 +97,7 @@
       </div>
     </ng-container>
 
+    <ng-container *ngIf="!login">
       <div class="dropdown account-dropdown" (click)="$event.stopPropagation()">
         <button mat-button class="icon-btn account-btn" type="button" (click)="toggleDropdown('account', $event)">
           <mat-icon>account_circle</mat-icon>

@@ -11,6 +11,8 @@ import { CommonServices } from '../../Services/common.service';
 export class HeaderComponent {
   title = 'NG.ClientsSchoolAPI';
   private authService = inject(AuthService);
+  user!: AuthResponse;
+  login!: boolean;
   openDropdown: string | null = null;
 
   constructor(private sidebarService: CommonServices) { }

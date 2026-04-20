@@ -31,14 +31,6 @@ This repository contains a comprehensive School Management System developed as a
   - Identity and Access Control
   - Registration and Login functionalities secured with JWT tokens on both frontend (Angular) and backend (API).
 
-## Collaborators
-
-This project was a collaborative effort involving:
-- [Mohammad Mazharul Islam](https://github.com/Mazharul-DotnetDev)
-- [Sayed Zahidul Hoque](https://github.com/ProgZahidul)
-- [Tamzid-Ahammad](https://github.com/Tamzid-Ahammad)
-- [Nayem Sharif](https://github.com/Coder-Nayem)
-- [S-M-LUTFAR-RAHMAN](https://github.com/S-M-LUTFAR-RAHMAN)
 
 ## Development Tools
 
