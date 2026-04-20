@@ -3,12 +3,13 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Attendance } from '../Models/attendance';
 import { AttList } from '../Models/attlist';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AttendanceService {
-  private apiUrl = 'https://localhost:7225/api/Attendances'; 
+  private apiUrl = `${environment.apiBaseUrl}/api/Attendances`;
 
   constructor(private http: HttpClient) { }
 

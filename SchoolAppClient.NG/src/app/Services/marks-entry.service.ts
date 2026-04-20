@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { MarksEntry, StudentMarksDetails } from '../Models/marks-entry';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MarkEntryService {
 
-  private apiBaseUrl = 'https://localhost:7225/api/MarkEntry';
+  private apiBaseUrl = `${environment.apiBaseUrl}/api/MarkEntry`;
 
   constructor(private http: HttpClient) { }
 

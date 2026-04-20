@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Examtype } from '../Models/examtype';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -24,7 +25,7 @@ export class ExamtypeService {
   }
 
 
-  apiUrl: string = "https://localhost:7225/api/ExamTypes";
+  apiUrl: string = `${environment.apiBaseUrl}/api/ExamTypes`;
 
 
   public GetdbsExamType(): Observable<Examtype[]> {

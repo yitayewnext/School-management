@@ -1,73 +1,63 @@
-@mixin menu-item {
-  color: #d4d4d4;
-  text-decoration: none;
+.sidebar {
+  width: 248px;
+  height: calc(100vh - 72px);
+  padding: 14px 12px;
+  overflow-y: auto;
+  border-right: 1px solid #e6ebf8;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+  box-shadow: 10px 0 30px rgba(15, 23, 42, 0.04);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  margin-bottom: 6px;
+}
+
+.sidebar li a {
   display: flex;
   align-items: center;
-  padding: 10px;
-  border-radius: 10px;
-  transition: all 0.3s;
-
-  .menu-icon {
-    font-size: 24px;
-    margin-right: 10px;
-  }
-
-  .menu-text {
-  }
+  gap: 12px;
+  padding: 10px 12px;
+  color: #334155;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
-.sidebar {
-  background-color: #d4d4d4;
-  width: 200px;
-  padding: 20px;
-  position: fixed;
-  height: 100%;
-  top: 0;
-  left: 0;
-  overflow-x: hidden;
-  margin-top: 48px;
+.sidebar li a:hover {
+  background-color: #eef2ff;
+  color: #312e81;
+  transform: translateX(2px);
 }
 
-  .sidebar ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .sidebar li {
-    margin-bottom: 10px;
-  }
-
-    .sidebar li a {
-      @include menu-item;
-      &:hover
-
-{
-  background-color: rgb(241, 241, 241);
-  color: #6c6c6c;
+.sidebar li a.active {
+  color: #1d4ed8;
+  background: linear-gradient(135deg, #e0e7ff 0%, #dbeafe 100%);
+  box-shadow: inset 0 0 0 1px #c7d2fe;
 }
 
-&.active {
-  color: #000000;
-  background-color: rgb(241, 241, 241);
+.menu-icon {
+  font-size: 20px;
 }
 
-  &.active:hover {
-  }
-
-}
-
-.sub-menu {
-  padding-left: 20px;
+.menu-text {
+  font-size: 0.95rem;
 }
 
 .hideSidebar {
-  transform: translateX(-100%);
+  transform: translateX(-102%);
   opacity: 0;
-  transition: transform 0.3s, opacity 0.3s;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .showSidebar {
   transform: translateX(0);
   opacity: 1;
-  transition: transform 0.3s, opacity 0.3s;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }

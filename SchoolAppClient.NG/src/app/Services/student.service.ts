@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Student } from '../Models/student';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ export class StudentService {
 
   constructor(private http: HttpClient) { }
 
-  apiUrl: string = "https://localhost:7225/api/Students";
+  apiUrl: string = `${environment.apiBaseUrl}/api/Students`;
 
   public GetStudents(): Observable<Student[]> {
     return this.http.get<Student[]>(this.apiUrl);

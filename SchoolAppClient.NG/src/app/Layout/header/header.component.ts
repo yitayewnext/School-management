@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { AuthService } from '../../Authentication/SecurityModels/auth.service';
 import { AuthResponse } from '../../Authentication/SecurityModels/auth-response';
 import { CommonServices } from '../../Services/common.service';
@@ -11,20 +11,27 @@ import { CommonServices } from '../../Services/common.service';
 export class HeaderComponent {
   title = 'NG.ClientsSchoolAPI';
   private authService = inject(AuthService);
-  user!: AuthResponse;
-  public login!: boolean;
+  openDropdown: string | null = null;
+
   constructor(private sidebarService: CommonServices) { }
 
   toggleSidebar() {
-    // Check if the button click event is registered
     this.sidebarService.toggleSidebar();
-    // Check if the visibility state is changing
   }
-  ngOnInit() {
 
+  toggleDropdown(name: string, event: Event) {
+    event.stopPropagation();
+    this.openDropdown = this.openDropdown === name ? null : name;
+  }
+
+  @HostListener('document:click')
+  closeAllDropdowns() {
+    this.openDropdown = null;
+  }
+
+  ngOnInit() {
     this.login = this.authService.isLoggedIn;
     this.user = this.authService.getCurrentAuthUser;
-
   }
 
   logout() {

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { ExamScheduleVm } from '../Models/exam-schedule-vm';
 import { GetExamScheduleOptionsResponse } from '../Models/get-exam-schedule-options-response';
 import { ExamSchedule } from '../Models/exam-schedule';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +26,7 @@ export class ExamScheduleService {
     })
   }
 
-  apiUrl: string = "https://localhost:7225/api/ExamSchedules";
+  apiUrl: string = `${environment.apiBaseUrl}/api/ExamSchedules`;
 
   public GetExamSchedules(): Observable<ExamScheduleVm[]> {
     return this.http.get<ExamScheduleVm[]>(this.apiUrl);

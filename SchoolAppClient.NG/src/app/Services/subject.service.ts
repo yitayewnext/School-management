@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Subject } from '../Models/subject';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SubjectService {
 
-  private apiUrl = 'https://localhost:7225/api/Subjects';
+  private apiUrl = `${environment.apiBaseUrl}/api/Subjects`;
 
   constructor(private http: HttpClient) { }
 

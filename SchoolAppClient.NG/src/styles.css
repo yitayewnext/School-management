@@ -1,129 +1,171 @@
-/* You can add global styles to this file, and also import other style files */
+@import "../node_modules/@syncfusion/ej2-base/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-inputs/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-angular-inputs/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-buttons/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-popups/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-angular-notifications/styles/material.css";
 
-@import '../node_modules/@syncfusion/ej2-base/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-inputs/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-angular-inputs/styles/material.css';
+:root {
+  color-scheme: light;
+  --bg-page: #f4f7ff;
+  --bg-surface: #ffffff;
+  --bg-soft: #f8faff;
+  --border-color: #e3e8f4;
+  --text-primary: #1f2937;
+  --text-muted: #64748b;
+  --brand-500: #4f46e5;
+  --brand-600: #4338ca;
+  --accent-500: #06b6d4;
+  --danger-500: #dc2626;
+  --shadow-soft: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
 
-@import '../node_modules/@syncfusion/ej2-buttons/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-popups/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-angular-notifications/styles/material.css';
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  color: var(--text-primary);
+  background: radial-gradient(circle at 10% 0%, #eef2ff 0%, #f8fbff 35%, #f4f7ff 100%);
+}
+
+/* Keep Angular/Bootstrap utility behavior stable */
 body > div {
   display: none !important;
 }
 
 .text-danger {
-  color: red;
+  color: var(--danger-500) !important;
   font-style: italic;
 }
 
 .required::after {
   content: " *";
-  color: red;
-  font-size: large;
+  color: var(--danger-500);
+  font-size: 1rem;
 }
 
-html, body {
-  height: 100%;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #0f172a;
+  margin-top: 0;
+  letter-spacing: 0.2px;
 }
 
-body {
-  margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+/* Global form modernization */
+.form-control,
+.form-select,
+input,
+select,
+textarea,
+.mat-mdc-form-field {
+  border-radius: var(--radius-md);
+}
+
+.form-control,
+.form-select,
+input,
+select,
+textarea {
+  border: 1px solid var(--border-color);
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #a5b4fc;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  outline: none;
+}
+
+/* Global card/table/button look */
+.card,
+.mat-mdc-card,
+.e-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.table,
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.table th,
+.table td,
+table th,
+table td {
+  border-color: #edf1fa !important;
+}
+
+.table thead th,
+table thead th {
+  background: #f5f8ff;
+  color: #334155;
+  font-weight: 600;
+}
+
+.btn,
+button.mat-mdc-raised-button,
+button.mat-mdc-unelevated-button {
+  border-radius: 10px !important;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary,
+button.mat-primary {
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-600)) !important;
+  color: #fff !important;
+  border: none;
+}
+
+.btn:hover,
+button.mat-mdc-raised-button:hover,
+button.mat-mdc-unelevated-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.2);
 }
 
 .confirmation-popup {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-color: rgba(0, 0, 0, 0.5);
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
   z-index: 9999;
   display: flex;
   justify-content: center;
   align-items: center;
+  backdrop-filter: blur(2px);
 }
 
 .confirmation-dialog {
   background-color: #fff;
   padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
 }
-
-$custom-body-color: #ebebeb;
-
-body {
-  background-color: $custom-body-color;
-}
-
-html, body {
-  height: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-}
-
-
-
-
-
-
-
-/* You can add global styles to this file, and also import other style files */
-
-/*@import '../node_modules/@syncfusion/ej2-base/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-inputs/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-angular-inputs/styles/material.css';
-
-@import '../node_modules/@syncfusion/ej2-buttons/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-popups/styles/material.css';
-@import '../node_modules/@syncfusion/ej2-angular-notifications/styles/material.css';
-
-body > div {
-  display: none !important;
-}
-
-.text-danger{
-    color:red;
-    font-style:italic;
-}
-
-.required::after{
-    content:" *";
-    color:red;
-    font-size:large;
-}
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
-.confirmation-popup {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background-color: rgba(0, 0, 0, 0.5);
-  width: 100%;
-  height: 100%;
-  z-index: 9999;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.confirmation-dialog {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-}
-
-
-
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }*/

@@ -7,8 +7,10 @@ import { AppRole, AppUser, AuthResponse } from "./auth-response";
 import { jwtDecode } from "jwt-decode";
 import { RegistrationRequest } from "./RegistrationRequest";
 import { AuthRegRequest } from "./AuthRegRequest";
+import { environment } from "../../../environments/environment";
 
-const api: string = "https://localhost:7225/api/users/";
+const api: string = `${environment.apiBaseUrl}/api/users/`;
+const apiHost: string = environment.apiBaseUrl;
 
 @Injectable({
   providedIn: 'root',
@@ -150,13 +152,13 @@ export class AuthService {
 
   users(): Observable<AppUser[]> {
     return this.http
-      .get<AppUser[]>('https://localhost:7225/GetUsers');
+      .get<AppUser[]>(`${apiHost}/GetUsers`);
   }
 
 
   roles(): Observable<AppRole[]> {
     return this.http
-      .get<AppRole[]>('https://localhost:7225/GetRoles');
+      .get<AppRole[]>(`${apiHost}/GetRoles`);
   }
   getUser(id: string): Observable<AppUser> {
     return this.http

@@ -1,11 +1,13 @@
-<div class="app-header">
-  <app-header></app-header>
-</div>
-<div class="container">
-  <app-sidebar></app-sidebar>
-</div>
+<div class="app-shell">
+  <div class="app-header">
+    <app-header></app-header>
+  </div>
 
-<div class="content" [ngClass]="isSidebarVisible ? 'with-sidebar' : 'without-sidebar'">
-  <!-- Your main content goes here -->
-  <router-outlet></router-outlet>
+  <div class="app-sidebar">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <div class="content" [ngClass]="isSidebarVisible ? 'with-sidebar' : 'without-sidebar'">
+    <router-outlet></router-outlet>
+  </div>
 </div>

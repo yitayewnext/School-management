@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { StaffSalary } from '../Models/staff-salary';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class StaffSalaryService {
 
-  private apiUrl = 'https://localhost:7225/api/StaffSalaries'; 
+  private apiUrl = `${environment.apiBaseUrl}/api/StaffSalaries`;
 
   constructor(private http: HttpClient) { }
 

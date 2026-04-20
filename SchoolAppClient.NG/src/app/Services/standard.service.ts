@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { Standard } from '../Models/standard';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class StandardService {
 
-  private apiUrl = 'https://localhost:7225/api/Standards';
+  private apiUrl = `${environment.apiBaseUrl}/api/Standards`;
 
   constructor(private http: HttpClient) { }
 

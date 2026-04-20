@@ -7,14 +7,15 @@ import { FeeType } from '../Models/feetype';
 import { DueBalance } from '../Models/due-balance';
 import { MonthlyPayment } from '../Models/monthly-payment';
 import { OthersPayment } from '../Models/other-payment';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CommonServices {
-  private apiUrl = 'https://localhost:7225/api/';
-  private apiUrl3 = 'https://localhost:7225/api/Common';
-  private apiUrl2 = 'https://localhost:7225/api/Common/Frequency';
+  private apiUrl = `${environment.apiBaseUrl}/api/`;
+  private apiUrl3 = `${environment.apiBaseUrl}/api/Common`;
+  private apiUrl2 = `${environment.apiBaseUrl}/api/Common/Frequency`;
   constructor(private http: HttpClient) { }
 
   // GET all academic months
@@ -47,7 +48,7 @@ export class CommonServices {
   }
 
   getDueBalance(studentId: number): Observable<DueBalance> {
-    return this.http.get<DueBalance>(`https://localhost:7225/api/Common/DueBalances/${studentId}`);
+    return this.http.get<DueBalance>(`${environment.apiBaseUrl}/api/Common/DueBalances/${studentId}`);
   }
 
   getAllPaymentsByStudentId(studentId: number): Observable<MonthlyPayment[]> {
